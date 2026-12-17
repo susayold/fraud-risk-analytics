@@ -12,8 +12,16 @@ def evaluate_calibration(frame: pd.DataFrame, score_col: str = "risk_score", lab
         raise ValueError(f"Unknown score status: {score_status}")
     if label_col not in frame:
         raise ValueError("Calibration requires matured fraud_label")
+    if not isinstance(bins, (int, np.integer)) or isinstance(bins, (bool, np.bool_)) or bins < 1:
+        raise ValueError("bins must be a positive integer")
     labels = pd.to_numeric(frame[label_col], errors="coerce")
-    scores = pd.to_numeric(frame[score_col], errors="coerce").clip(0, 1)
+    scores = pd.to_numeric(frame[score_col], errors="coerce")
+    # Missing observations may be excluded. Malformed observations must not be
+    # silently truncated into a valid label or clipped to a perfect probability.
+    if (frame[label_col].notna() & ~labels.isin([0, 1])).any():
+        raise ValueError("Calibration requires binary labels (0 or 1)")
+    if (frame[score_col].notna() & ~scores.between(0, 1).fillna(False)).any():
+        raise ValueError("Calibration requires finite probabilities in [0, 1]")
     valid = labels.notna() & scores.notna()
     labels, scores = labels[valid].astype(int), scores[valid]
     if len(labels) == 0:
