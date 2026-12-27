@@ -2,6 +2,16 @@
 
 Interactive fraud-risk portfolio built on the **IBM Synthetic Credit Card Transactions** dataset. The project connects audited transaction data to point-in-time behavioral features, fraud scoring, graph context, a frozen `ALLOW / REVIEW / BLOCK` decision policy, and offline monitoring/governance.
 
+
+## Power BI · Fraud detection and review capacity
+
+How many fraud cases can a review team catch with limited capacity? Follow the IBM synthetic card sample from channel and merchant risk to out-of-time testing, review decisions and monthly monitoring.
+
+[![Fraud detection and review capacity · Review decisions](powerbi-preview/07-Policy.png)](powerbi-preview/07-Policy.png)
+
+[01 Portfolio](powerbi-preview/01-Portfolio.png) · [02 Channels](powerbi-preview/02-Channel.png) · [03 Amount bands](powerbi-preview/03-Amount.png) · [04 Merchant categories](powerbi-preview/04-MCC.png)  
+[05 Models](powerbi-preview/05-Models.png) · [06 Top K](powerbi-preview/06-TopK.png) · [07 Review decisions](powerbi-preview/07-Policy.png) · [08 Monitoring](powerbi-preview/08-Monitor.png)
+
 ## Live Website
 
 https://susayold.github.io/fraud-risk-analytics/
